@@ -1,61 +1,60 @@
-// const encrypt = function (message, key) {
-//     let encryptedMsg = "";
+// const encrypt = (message, key) => {
+//   let encryptedMsg = "";
 
-//     for (let i = 0; i < message.length; i++) {
-//         const code = message.charCodeAt(i);
-//         const shift = key.charCodeAt(i % key.length);
+//   for (let i = 0; i < message.length; i++) {
+//     const code = message.charCodeAt(i);
+//     const shift = key.charCodeAt(i % key.length);
 
-//         encryptedMsg += String.fromCharCode(code + shift);
-//     }
+//     encryptedMsg += String.fromCharCode(code + shift);
+//   }
 
-//     return encryptedMsg;
+//   return encryptedMsg;
 // };
 
-// const decrypt = function (message, key) {
-//     let decryptedMsg = "";
+// const decrypt = (message, key) => {
+//   let decryptedMsg = "";
 
-//     for (let i = 0; i < message.length; i++) {
-//         const code = message.charCodeAt(i);
-//         const shift = key.charCodeAt(i % key.length);
+//   for (let i = 0; i < message.length; i++) {
+//     const code = message.charCodeAt(i);
+//     const shift = key.charCodeAt(i % key.length);
 
-//         decryptedMsg += String.fromCharCode(code - shift);
-//     }
+//     decryptedMsg += String.fromCharCode(code - shift);
+//   }
 
-//     return decryptedMsg;
+//   return decryptedMsg;
 // };
 
+const encrypt = (message, key) => {
+  let encryptedMsg = "";
 
-const encrypt = function (message, key) {
-    let encryptedMsg = "";
+  const random = Math.floor(Math.random() * 256);
 
-    const random = Math.floor(Math.random() * 256);
+  for (let i = 0; i < message.length; i++) {
+    const code = message.charCodeAt(i);
+    const shift = key.charCodeAt(i % key.length);
 
-    for (let i = 0; i < message.length; i++) {
-        const code = message.charCodeAt(i);
-        const shift = key.charCodeAt(i % key.length);
+    encryptedMsg += String.fromCharCode(code + shift + random);
+  }
 
-        encryptedMsg += String.fromCharCode(code + shift + random);
-    }
-
-    return random + ":" + encryptedMsg;
+  return random + ":" + encryptedMsg;
 };
 
-const decrypt = function (message, key) {
-    const [random, encryptedMsg] = message.split(":");
+const decrypt = (message, key) => {
+  const [random, encryptedMsg] = message.split(":");
 
-    let decryptedMsg = "";
+  let decryptedMsg = "";
 
-    for (let i = 0; i < encryptedMsg.length; i++) {
-        const code = encryptedMsg.charCodeAt(i);
-        const shift = key.charCodeAt(i % key.length);
+  for (let i = 0; i < encryptedMsg.length; i++) {
+    const code = encryptedMsg.charCodeAt(i);
+    const shift = key.charCodeAt(i % key.length);
 
-        decryptedMsg += String.fromCharCode(code - shift - Number(random));
-    }
+    decryptedMsg += String.fromCharCode(code - shift - Number(random));
+  }
 
-    return decryptedMsg;
+  return decryptedMsg;
 };
 
 module.exports = {
-    encrypt,
-    decrypt,
+  encrypt,
+  decrypt,
 };

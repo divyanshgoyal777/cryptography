@@ -1,7 +1,7 @@
 const { encrypt, decrypt } = require("./cryptography");
 
-const key = "SECRETKEY";
-const encrypted = encrypt("Hello, This is a secret message...", key);
+const key = "Programmer";
+const encrypted = encrypt("Hello, I am Divyansh Goyal", key);
 
 console.log(encrypted);
 console.log(decrypt(encrypted, key));
